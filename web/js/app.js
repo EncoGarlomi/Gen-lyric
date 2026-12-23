@@ -40,7 +40,7 @@ async function loadModel() {
       `./model/model.json?v=${Date.now()}`,
       { requestInit: { cache: "no-store" } }
     );
-    const response = await fetch(`./model/vocabulary.json?v=${Date.now()}`, {
+    const response = await fetch(`model/vocabulary.json?v=${Date.now()}`, {
       cache: "no-store"
     });
     if (!response.ok) throw new Error("vocabulary.json не знайдено");
