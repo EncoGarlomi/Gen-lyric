@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор віршів</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">TensorFlow.js · Українська поезія</p>
+      <h1>Генератор віршів</h1>
+      <p class="subtitle">Введіть початок рядка — модель доповнить його поетичною фразою.</p>
+    </header>
+
+    <section class="controls" aria-label="Параметри генерації">
+      <label for="seed">Початок вірша</label>
+      <input id="seed" type="text" value="тиха ніч" maxlength="80" autocomplete="off">
+
+      <div class="options">
+        <label for="length">Кількість символів
+          <output id="lengthValue">180</output>
+        </label>
+        <input id="length" type="range" min="40" max="400" value="180" step="20">
+
+        <label for="temperature">Температура
+          <output id="temperatureValue">0.4</output>
+        </label>
+        <input id="temperature" type="range" min="0.2" max="1.5" value="0.4" step="0.1">
+      </div>
+
+      <button id="generate" type="button">Створити вірш</button>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <div class="status" id="status">Завантаження моделі…</div>
+      <pre id="poem">тиха ніч...</pre>
+    </section>
+  </main>
+  <script src="js/app.js?v=5"></script>
+</body>
+</html>
